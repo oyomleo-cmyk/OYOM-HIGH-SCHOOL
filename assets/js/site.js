@@ -1,5 +1,29 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
+const motto = document.querySelector(".topbar-inner > span");
+
+if (motto) motto.textContent = "Our motto: Learning with purpose";
+
+if (primaryNav && !primaryNav.querySelector('a[href="gallery.html"]')) {
+  const admissionsLink = primaryNav.querySelector('a[href="admissions.html"]');
+  if (admissionsLink) {
+    const galleryLink = document.createElement("a");
+    galleryLink.href = "gallery.html";
+    galleryLink.textContent = "Gallery";
+    primaryNav.insertBefore(galleryLink, admissionsLink.nextSibling);
+  }
+}
+
+const footerLinks = document.querySelector(".footer-links");
+if (footerLinks && !footerLinks.querySelector('a[href="gallery.html"]')) {
+  const admissionsFooterLink = footerLinks.querySelector('a[href="admissions.html"]');
+  if (admissionsFooterLink) {
+    const galleryFooterLink = document.createElement("a");
+    galleryFooterLink.href = "gallery.html";
+    galleryFooterLink.textContent = "Campus gallery";
+    admissionsFooterLink.after(galleryFooterLink);
+  }
+}
 
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
